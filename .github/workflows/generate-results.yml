@@ -1,0 +1,43 @@
+name: Generate Benchmark Results
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Benchmark size"
+        required: true
+        default: "fast"
+        type: choice
+        options:
+          - fast
+          - full
+
+permissions:
+  contents: write
+
+jobs:
+  generate-results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Generate results
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "full" ]; then
+            python examples/run_benchmarks.py --outdir docs/results --full
+          else
+            python examples/run_benchmarks.py --outdir docs/results --fast
+          fi
+      - name: Commit generated results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/results
+          git commit -m "Update generated benchmark results" || echo "No changes to commit"
+          git push

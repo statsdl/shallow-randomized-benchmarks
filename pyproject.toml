@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shallow-randomized-benchmarks"
+version = "0.1.0"
+description = "Benchmark suite for RVFL, ELM, ESN, BLS, SCN and related shallow randomized architectures."
+readme = "PYPI_README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Aryan Bhambu"},
+]
+keywords = [
+    "randomized neural networks",
+    "RVFL",
+    "ELM",
+    "ESN",
+    "BLS",
+    "SCN",
+    "benchmark",
+    "classification",
+    "regression",
+    "time series",
+    "uncertainty",
+    "anomaly detection",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "scikit-learn>=1.2",
+    "matplotlib>=3.6",
+    "seaborn>=0.12",
+    "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "build>=1.0",
+    "twine>=4.0",
+]
+full = [
+    "yfinance>=0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/statsdl/shallow-randomized-benchmarks"
+Repository = "https://github.com/statsdl/shallow-randomized-benchmarks"
+Issues = "https://github.com/statsdl/shallow-randomized-benchmarks/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

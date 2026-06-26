@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "shallow-randomized-benchmarks: Classical and shallow randomized neural benchmark suite"
+message: "If you use this repository, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Bhambu
+    given-names: Aryan
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/statsdl/shallow-randomized-benchmarks"
+keywords:
+  - RVFL
+  - ELM
+  - ESN
+  - BLS
+  - SCN
+  - shallow randomized networks
+  - benchmark
